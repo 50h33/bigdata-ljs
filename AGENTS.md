@@ -22,3 +22,7 @@
 - 수정은 필요한 부분에 한정한다. 교육용 설치 명령을 설명하는 것만으로 실제 패키지를 설치하거나 노트북 전체를 실행하지 않는다.
 - 수정 후 JSON 파싱과 추가한 셀의 내용을 확인한다. 코드 동작을 변경했다면 해당 변경에 적절한 검증도 수행한다.
 - 사용자에게 추가한 내용과 파일 위치를 간결하게 알린다. 검증하지 못한 사항은 완료했다고 주장하지 않는다.
+
+## 환경 메모
+
+- env3.9(Python 3.9.13, PySpark 4.0.4)에서 RDD take/map 실행 시 `pyspark.zip` 내부 `error-conditions.json` KeyError와 `Python worker failed to connect back`이 나면, site-packages를 `sys.path` 앞에 넣고 `runpy.run_module("pyspark.worker", run_name="__main__")`을 실행하는 작은 모듈을 만들어 `spark.python.worker.module`(모듈 이름)과 `spark.executorEnv.PYTHONPATH`(모듈 폴더)로 지정한다. 원본은 git 기록의 `study/study_worker_bootstrap.py`(커밋 f2f5d9c)에 있다.
